@@ -22,13 +22,13 @@ export default function CartItem({ data }: { data: Product }) {
       exit={{ opacity: 0, x: -24, transition: { duration: 0.25 } }}
       className="flex gap-5 border-b border-line/10 py-6"
     >
-      <Link href={`/product/${data.id}`} className="relative h-28 w-24 shrink-0 overflow-hidden rounded-card bg-espresso sm:h-36 sm:w-32">
+      <Link href={`/product/${data.id}`} className="relative h-28 w-24 shrink-0 overflow-hidden rounded-card bg-ink sm:h-36 sm:w-32">
         <Image fill src={data.images[0].url} alt={`${data.name} coffee bag`} sizes="128px" className="object-cover" />
       </Link>
       <div className="flex flex-1 flex-col justify-between gap-3">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <Link href={`/product/${data.id}`} className="font-display text-2xl leading-tight hover:text-caramel-ink">
+            <Link href={`/product/${data.id}`} className="font-display text-2xl leading-tight hover:text-accent-ink">
               {data.name}
             </Link>
             <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
@@ -45,7 +45,7 @@ export default function CartItem({ data }: { data: Product }) {
             type="button"
             onClick={() => cart.removeItem(data.id)}
             aria-label={`Remove ${data.name} from cart`}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream-deep transition hover:bg-espresso hover:text-cream"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ink/80 transition hover:bg-ink hover:text-paper"
           >
             <X size={15} aria-hidden />
           </button>

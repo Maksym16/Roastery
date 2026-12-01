@@ -1,77 +1,68 @@
 import Link from "next/link";
+import { Instagram, Mail } from "lucide-react";
 import Logo from "@/components/layout/Logo";
-import Newsletter from "@/components/sections/Newsletter";
-import { Reveal } from "@/components/motion/Reveal";
-import { hours, nav, site } from "@/lib/content";
+import { Category } from "@/types";
+import { footerNav, hours, site } from "@/lib/content";
 
-export default function Footer() {
+const link = "text-xs font-bold uppercase leading-8 transition hover:opacity-60";
+
+export default function Footer({ categories = [] }: { categories?: Category[] }) {
   return (
-    <footer className="px-3 pb-3 sm:px-5 sm:pb-5">
-      <div className="overflow-hidden rounded-panel bg-espresso text-cream">
-        <div className="container-site py-16 sm:py-20">
-          <div className="grid-12 gap-y-14">
-            <Reveal className="col-span-4 sm:col-span-8 lg:col-span-6">
-              <p className="eyebrow text-caramel">Newsletter</p>
-              <h2 className="mt-4 font-display text-display-md">
-                New roasts, <em className="italic text-caramel">first.</em>
-              </h2>
-              <p className="mt-4 max-w-md text-cream/70">
-                One email when a new origin lands. Brew guides and subscriber-only offers, never spam.
-              </p>
-              <div className="mt-8">
-                <Newsletter />
-              </div>
-            </Reveal>
+    <footer className="bg-ink text-paper">
+      <div className="container-site pt-24">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto]">
+          <Logo tone="light" stacked />
 
-            <div className="col-span-2 sm:col-span-3 lg:col-span-2 lg:col-start-8">
-              <p className="eyebrow text-cream/50">Explore</p>
-              <ul className="mt-5 space-y-3">
-                {nav.map((n) => (
-                  <li key={n.href}>
-                    <Link href={n.href} className="text-cream/85 transition hover:text-caramel">
-                      {n.label}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link href="/cart" className="text-cream/85 transition hover:text-caramel">
-                    Cart
+          {footerNav.map((col, i) => (
+            <ul key={i}>
+              {col.map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className={link}>
+                    {n.label}
                   </Link>
                 </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
+          ))}
 
-            <div className="col-span-2 sm:col-span-5 lg:col-span-3">
-              <p className="eyebrow text-cream/50">Visit</p>
-              <address className="mt-5 not-italic leading-relaxed text-cream/85">
-                {site.address.line1}
-                <br />
-                {site.address.line2}
-              </address>
-              <ul className="mt-4 space-y-1 text-sm text-cream/70">
-                {hours.map((h) => (
-                  <li key={h.days}>
-                    {h.days}: {h.time}
-                  </li>
-                ))}
-              </ul>
-              <a href={`mailto:${site.email}`} className="mt-4 block text-cream/85 underline-offset-4 hover:text-caramel hover:underline">
-                {site.email}
+          <ul>
+            {categories.slice(0, 5).map((c) => (
+              <li key={c.id}>
+                <Link href={`/category/${c.id}`} className={link}>
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="space-y-2 text-xs leading-6">
+            <p>
+              {site.address.line1}, {site.address.line2}
+            </p>
+            <a href={site.address.mapsUrl} target="_blank" rel="noreferrer" className="block underline underline-offset-2 hover:no-underline">
+              Get directions
+            </a>
+            <p className="text-paper/50">
+              {hours[0].days} {hours[0].time}
+            </p>
+            <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="block underline underline-offset-2 hover:no-underline">
+              {site.phone}
+            </a>
+            <div className="flex gap-4 pt-2">
+              <a href={`mailto:${site.email}`} aria-label="Email us" className="transition hover:opacity-60">
+                <Mail size={20} aria-hidden />
+              </a>
+              <a href={site.social.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="transition hover:opacity-60">
+                <Instagram size={20} aria-hidden />
               </a>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-cream/10">
-          <div className="container-site flex flex-col items-start justify-between gap-6 py-8 sm:flex-row sm:items-center">
-            <Logo tone="light" />
-            <p className="text-sm text-cream/60">&copy; {new Date().getFullYear()} CoffeeShop, Inc. All rights reserved.</p>
-          </div>
+        <div className="mt-24 flex flex-col items-start justify-between gap-4 border-t border-paper/20 py-12 text-sm sm:flex-row sm:items-center lg:py-24">
+          <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <p className="text-xs uppercase tracking-[0.1em] text-paper/50">Roasted weekly · Shipped fresh</p>
         </div>
-        {/* Oversized wordmark */}
-        <p aria-hidden className="pointer-events-none -mb-[0.18em] select-none whitespace-nowrap text-center font-display text-[18.5vw] leading-none tracking-tighter text-cream/[0.06]">
-          The Roastery
-        </p>
       </div>
     </footer>
   );

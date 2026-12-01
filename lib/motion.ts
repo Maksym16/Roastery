@@ -102,6 +102,3 @@ export const tabContent: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: ease.outExpo } },
   exit: { opacity: 0, y: -6, transition: { duration: 0.2, ease: ease.inOut } },
 };
-
-/** Product-card hover */
-export const cardHover = { y: -6, scale: 1.02 };

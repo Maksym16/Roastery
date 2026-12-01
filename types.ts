@@ -17,7 +17,7 @@ export interface Product {
   price: string;
   isFeatured: boolean;
   size: Size;
-  coffeeType: string;
+  coffeeType?: CoffeeType;
   roastType: RoastType;
   region: Region;
   images: Image[];
@@ -25,6 +25,12 @@ export interface Product {
 }
 
 export interface Size {
+  id: string;
+  name: string;
+  value: string;
+}
+
+export interface CoffeeType {
   id: string;
   name: string;
   value: string;

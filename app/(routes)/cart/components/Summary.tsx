@@ -42,18 +42,18 @@ const Summary = () => {
   };
 
   return (
-    <div className="mt-12 rounded-panel bg-espresso p-6 text-cream sm:p-8 lg:sticky lg:top-28 lg:col-span-5 lg:mt-0">
+    <div className="mt-12 rounded-panel bg-ink p-6 text-paper sm:p-8 lg:sticky lg:top-28 lg:col-span-5 lg:mt-0">
       <h2 className="font-display text-3xl">Order summary</h2>
       <dl className="mt-8 space-y-4 text-sm">
-        <div className="flex justify-between text-cream/75">
+        <div className="flex justify-between text-paper/75">
           <dt>Items</dt>
           <dd>{items.length}</dd>
         </div>
-        <div className="flex justify-between text-cream/75">
+        <div className="flex justify-between text-paper/75">
           <dt>Shipping</dt>
           <dd>Calculated at checkout</dd>
         </div>
-        <div className="flex items-baseline justify-between border-t border-cream/15 pt-4">
+        <div className="flex items-baseline justify-between border-t border-paper/15 pt-4">
           <dt className="text-base font-medium">Order total</dt>
           <dd>
             <Currency value={String(totalPrice)} className="font-display text-3xl" />

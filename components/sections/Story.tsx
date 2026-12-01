@@ -1,23 +1,35 @@
 import { ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
-import Placeholder from "@/components/ui/Placeholder";
+import Image from "next/image";
 import CountUp from "@/components/motion/CountUp";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { scaleIn } from "@/lib/motion";
-import { stats } from "@/lib/content";
+import { media, stats } from "@/lib/content";
 
 export default function Story({ showLink = true }: { showLink?: boolean }) {
   return (
     <section className="section">
       <div className="container-site grid-12 items-center gap-y-14">
         <Reveal variants={scaleIn} className="relative col-span-4 sm:col-span-8 lg:col-span-6">
-          <Placeholder label="Roaster at work" tone="espresso" className="aspect-[5/6] rounded-panel" />
-          <Placeholder
-            label="Green beans"
-            tone="sage"
-            className="absolute -bottom-8 -right-3 hidden aspect-square w-2/5 rounded-card ring-8 ring-cream sm:block lg:-right-10"
-          />
+          <div className="relative aspect-[5/6] overflow-hidden rounded-panel bg-ink">
+            <Image
+              src={`${media.about.roaster.src}?auto=format&fit=crop&w=1000&q=70`}
+              alt={media.about.roaster.alt}
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="absolute -bottom-8 -right-3 hidden aspect-square w-2/5 overflow-hidden rounded-card bg-paper-deep ring-8 ring-paper sm:block lg:-right-10">
+            <Image
+              src={`${media.about.greenBeans.src}?auto=format&fit=crop&w=500&q=70`}
+              alt={media.about.greenBeans.alt}
+              fill
+              sizes="(min-width: 1024px) 18vw, 40vw"
+              className="object-cover"
+            />
+          </div>
         </Reveal>
 
         <div className="col-span-4 sm:col-span-8 lg:col-span-5 lg:col-start-8">

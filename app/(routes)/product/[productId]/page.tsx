@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import getProduct from "@/actions/get-product";
 import getProducts from "@/actions/get-products";
-import ProductList from "@/components/ProductList";
 import Gallery from "@/components/gallery";
 import Info from "@/components/info";
-import SectionHeading from "@/components/ui/SectionHeading";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import CategoryRow from "@/components/sections/CategoryRow";
 import { Reveal } from "@/components/motion/Reveal";
-import { scaleIn } from "@/lib/motion";
 
 interface ProductPageProps {
   params: { productId: string };
@@ -24,32 +21,38 @@ const ProductPage = async ({ params }: ProductPageProps) => {
   if (!product) return null;
 
   const suggested = (await getProducts({ categoryId: product.category.id })).filter((p) => p.id !== product.id);
+  const notes = product.description?.split(/\n+|- /).map((s) => s.trim()).filter(Boolean) ?? [];
 
   return (
     <>
-      <section className="pb-20 pt-8 sm:pt-12">
-        <div className="container-site">
-          <Link href="/shop" className="mb-8 inline-flex items-center gap-2 text-sm text-muted transition hover:text-espresso">
-            <ArrowLeft size={16} aria-hidden /> Back to shop
-          </Link>
-          <div className="grid-12 items-start gap-y-10">
-            <Reveal immediate variants={scaleIn} className="col-span-4 sm:col-span-8 lg:col-span-6">
-              <Gallery images={product.images} alt={`${product.name} coffee bag`} />
-            </Reveal>
-            <Reveal immediate delay={0.15} className="col-span-4 sm:col-span-8 lg:col-span-5 lg:col-start-8 lg:sticky lg:top-28">
-              <Info data={product} />
-            </Reveal>
-          </div>
+      <Breadcrumbs
+        items={[
+          { label: "Catalog", href: "/shop" },
+          { label: product.category.name, href: `/category/${product.category.id}` },
+          { label: product.name },
+        ]}
+      />
+      <section className="frame pb-20">
+        <div className="grid items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-14">
+          <Reveal immediate>
+            <Gallery images={product.images} alt={`${product.name} coffee bag`} />
+          </Reveal>
+          <Reveal immediate delay={0.1} className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
+            <Info data={product} />
+            {notes.length > 0 && (
+              <div className="mt-8 space-y-3 px-1 text-sm leading-6 text-muted sm:px-12">
+                <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-ink">Description</h2>
+                {notes.map((n) => (
+                  <p key={n}>{n}</p>
+                ))}
+              </div>
+            )}
+          </Reveal>
         </div>
       </section>
 
       {suggested.length > 0 && (
-        <section className="section border-t border-line/10">
-          <div className="container-site">
-            <SectionHeading eyebrow="You might also like" title={[<>More from <em>{product.category.name}</em></>]} className="mb-12" />
-            <ProductList items={suggested} />
-          </div>
-        </section>
+        <CategoryRow title="You may also like" href={`/category/${product.category.id}`} allLabel={`All ${product.category.name}`} products={suggested} />
       )}
     </>
   );

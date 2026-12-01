@@ -2,16 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "motion/react";
-import { Eye, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { MouseEventHandler } from "react";
 
 import { Product } from "@/types";
 import Currency from "@/components/ui/Currency";
+import Field from "@/components/ui/Field";
 import RoastDot from "@/components/ui/RoastDot";
 import usePreviewModal from "@/hooks/use-preview-modal";
 import useCart from "@/hooks/use-cart";
-import { cardHover, spring } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 interface ProductCardProps {
@@ -20,6 +19,10 @@ interface ProductCardProps {
   className?: string;
 }
 
+/**
+ * Catalog tile: info button + roast field, product shot, origin + name, spec
+ * fields, then a grey price bar with the add-to-cart button.
+ */
 export default function ProductCard({ product, priority, className }: ProductCardProps) {
   const previewModal = usePreviewModal();
   const addItem = useCart((s) => s.addItem);
@@ -39,81 +42,81 @@ export default function ProductCard({ product, priority, className }: ProductCar
   const image = product.images?.[0]?.url;
 
   return (
-    <motion.article
-      whileHover={cardHover}
-      transition={spring.snappy}
-      className={cn(
-        "group relative flex h-full flex-col rounded-panel bg-white/60 p-2.5 shadow-soft ring-1 ring-line/5 transition-shadow duration-500 hover:shadow-lift",
-        className
-      )}
-    >
-      {/* Image */}
-      <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-espresso">
-        {image && (
-          <Image
-            src={image}
-            alt={`${product.name} coffee bag`}
-            fill
-            priority={priority}
-            sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, (min-width: 640px) 45vw, 92vw"
-            className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.07]"
-          />
-        )}
-
-        <span className="absolute left-3 top-3 z-10 rounded-full bg-cream/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-espresso backdrop-blur">
-          {product.category?.name}
-        </span>
-
-        {/* Actions: always visible on touch, slide in on hover/focus for pointer devices */}
-        <div
-          className={cn(
-            "absolute inset-x-3 bottom-3 z-10 flex gap-2 transition duration-500 ease-out-expo",
-            "md:translate-y-[130%] md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100"
-          )}
-        >
-          <button
-            type="button"
-            onClick={onAddToCart}
-            className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-cream text-sm font-semibold text-espresso transition hover:bg-caramel active:scale-[0.97]"
-          >
-            <Plus size={16} aria-hidden /> Add to cart
-          </button>
+    <article className={cn("group relative flex h-full flex-col bg-paper", className)}>
+      <div className="flex flex-1 flex-col px-4 pb-4 pt-6">
+        {/* Top row */}
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onPreview}
             aria-label={`Quick view ${product.name}`}
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-cream/90 text-espresso transition hover:bg-cream active:scale-[0.97]"
+            className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#3a3a3a] font-serif text-sm transition hover:bg-ink hover:text-paper"
           >
-            <Eye size={17} aria-hidden />
+            i
           </button>
+          {product.roastType?.name && (
+            <Field label="Roasting" className="w-full max-w-[420px]">
+              <span className="inline-flex items-center gap-2">
+                <RoastDot color={product.roastType.value} />
+                {product.roastType.name}
+              </span>
+            </Field>
+          )}
         </div>
-      </div>
 
-      {/* Meta */}
-      <div className="flex flex-1 flex-col gap-2 px-2 pb-2 pt-4">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-xl leading-tight">
-            {/* Stretched link makes the whole card clickable; buttons sit above it (z-10). */}
-            <Link
-              href={`/product/${product.id}`}
-              className="after:absolute after:inset-0 after:rounded-panel after:content-['']"
-            >
+        {/* Product shot */}
+        <div className="relative mx-auto my-6 aspect-square w-full max-w-[260px] flex-grow">
+          {image && (
+            <Image
+              src={image}
+              alt={`${product.name} coffee bag`}
+              fill
+              priority={priority}
+              sizes="260px"
+              className="object-contain transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
+            />
+          )}
+        </div>
+
+        {/* Name + specs */}
+        <div className="flex flex-col gap-2">
+          {product.region?.name && <p className="text-base font-medium uppercase leading-6">{product.region.name}</p>}
+          <h3 className="line-clamp-2 text-2xl font-semibold leading-8">
+            {/* Stretched link: the whole tile opens the product; buttons sit above it (z-10). */}
+            <Link href={`/product/${product.id}`} className="after:absolute after:inset-0 after:content-['']">
               {product.name}
             </Link>
           </h3>
-          <Currency value={product.price} className="pt-0.5 font-semibold" />
-        </div>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-          <span className="inline-flex items-center gap-1.5">
-            <RoastDot color={product.roastType?.value} />
-            {product.roastType?.name}
-          </span>
-          {product.region?.name && <span aria-hidden>·</span>}
-          {product.region?.name && <span>{product.region.name}</span>}
-          {product.size?.value && <span aria-hidden>·</span>}
-          {product.size?.value && <span>{product.size.value}</span>}
+          <div className="mt-2 flex gap-2">
+            {product.size?.value && (
+              <Field label="Packaging" className="flex-1 sm:max-w-[200px]">
+                {product.size.value}
+              </Field>
+            )}
+            {product.coffeeType?.name && (
+              <Field label="Bean" className="flex-1 sm:max-w-[200px]">
+                {product.coffeeType.name}
+              </Field>
+            )}
+          </div>
         </div>
       </div>
-    </motion.article>
+
+      {/* Price bar */}
+      <div className="flex items-center justify-between gap-3 bg-[#F2F2F2] px-4 py-5">
+        <div>
+          <Currency value={product.price} className="block text-2xl font-bold leading-7" />
+          <span className="text-xs text-muted">{product.category?.name}</span>
+        </div>
+        <button
+          type="button"
+          onClick={onAddToCart}
+          aria-label={`Add ${product.name} to cart`}
+          className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ink text-paper transition hover:bg-ink/80 active:scale-95"
+        >
+          <Plus size={22} aria-hidden />
+        </button>
+      </div>
+    </article>
   );
 }

@@ -1,7 +1,10 @@
-import SectionHeading from "@/components/ui/SectionHeading";
+import SplitHeading from "@/components/motion/SplitHeading";
+import { Reveal } from "@/components/motion/Reveal";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import { motto } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-/** Compact editorial page header used by every inner page. */
+/** Inner-page header: breadcrumbs, then a ruled band with a big uppercase title, intro and the motto. */
 export default function PageHero({
   eyebrow,
   title,
@@ -16,12 +19,33 @@ export default function PageHero({
   className?: string;
 }) {
   return (
-    <section className={cn("pb-12 pt-14 sm:pb-16 sm:pt-20", className)}>
-      <div className="container-site">
-        <SectionHeading as="h1" immediate eyebrow={eyebrow} title={title} intro={intro} className="max-w-4xl [&_h1]:text-display-xl">
-          {children}
-        </SectionHeading>
-      </div>
-    </section>
+    <>
+      <Breadcrumbs items={[{ label: eyebrow }]} />
+      <header className={cn("border-y border-line/10", className)}>
+        <div className="frame flex flex-col gap-8 px-4 py-12 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:py-16">
+          <div className="max-w-4xl">
+            <SplitHeading
+              as="h1"
+              immediate
+              lines={title}
+              className="font-display text-display-lg font-bold [&_em]:font-light"
+            />
+            {intro && (
+              <Reveal immediate delay={0.15}>
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-muted">{intro}</p>
+              </Reveal>
+            )}
+            {children && <div className="mt-8">{children}</div>}
+          </div>
+          <p className="hidden shrink-0 text-right text-xs font-medium uppercase italic leading-4 tracking-[0.1em] text-muted lg:block">
+            {motto.map((l) => (
+              <span key={l} className="block">
+                {l}
+              </span>
+            ))}
+          </p>
+        </div>
+      </header>
+    </>
   );
 }

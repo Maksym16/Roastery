@@ -1,54 +1,44 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, motion, useAnimationControls } from "motion/react";
+import { motion, useAnimationControls } from "motion/react";
 import { ShoppingBag } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import useCart from "@/hooks/use-cart";
-import { spring } from "@/lib/motion";
+import { formatter, cn } from "@/lib/utils";
 
-/** Cart link whose icon bounces and count rolls when an item is added. */
-export default function CartButton() {
-  const count = useCart((s) => s.items.length);
+/** Header cell: "In cart (n) $total". Nudges when an item is added. */
+export default function CartButton({ className }: { className?: string }) {
+  const items = useCart((s) => s.items);
   const [mounted, setMounted] = useState(false);
   const controls = useAnimationControls();
-  const prev = useRef(count);
+  const prev = useRef(items.length);
 
   useEffect(() => setMounted(true), []);
 
   useEffect(() => {
-    if (count > prev.current) {
-      controls.start({ y: [0, -7, 0], rotate: [0, -10, 6, 0], transition: { duration: 0.55, ease: "easeOut" } });
+    if (items.length > prev.current) {
+      controls.start({ y: [0, -4, 0], transition: { duration: 0.45, ease: "easeOut" } });
     }
-    prev.current = count;
-  }, [count, controls]);
+    prev.current = items.length;
+  }, [items.length, controls]);
 
-  const shown = mounted ? count : 0;
+  // Cart is persisted in localStorage: render zeroes until mounted to avoid a hydration mismatch.
+  const count = mounted ? items.length : 0;
+  const total = mounted ? items.reduce((sum, i) => sum + Number(i.price), 0) : 0;
 
   return (
     <Link
       href="/cart"
-      aria-label={`Cart, ${shown} ${shown === 1 ? "item" : "items"}`}
-      className="relative inline-flex h-11 items-center gap-2 rounded-full bg-espresso pl-4 pr-3 text-cream transition active:scale-[0.97] hover:bg-espresso-soft"
+      aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}, ${formatter.format(total)}`}
+      className={cn("flex items-center gap-2 px-4 text-xs font-medium uppercase tracking-[0.04em] transition hover:opacity-60 sm:px-8 lg:w-[230px] lg:justify-center", className)}
     >
-      <motion.span animate={controls} className="inline-flex">
-        <ShoppingBag size={18} aria-hidden />
+      <motion.span animate={controls} className="inline-flex items-center gap-2" aria-hidden>
+        <ShoppingBag size={16} className="sm:hidden" />
+        <span className="hidden sm:inline">In cart</span>
+        <span className="tabular-nums">({count})</span>
+        <span className="hidden tabular-nums sm:inline">{formatter.format(total)}</span>
       </motion.span>
-      <span className="relative flex h-6 min-w-6 items-center justify-center overflow-hidden rounded-full bg-caramel px-1.5 text-xs font-semibold text-espresso">
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span
-            key={shown}
-            initial={{ y: 14, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -14, opacity: 0 }}
-            transition={spring.bouncy}
-            className="tabular-nums"
-            aria-hidden
-          >
-            {shown}
-          </motion.span>
-        </AnimatePresence>
-      </span>
     </Link>
   );
 }

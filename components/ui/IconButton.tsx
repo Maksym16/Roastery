@@ -14,7 +14,7 @@ const IconButton: React.FC<IconButtonProps> = ({ onClick, className, icon, label
     aria-label={label}
     onClick={onClick}
     className={cn(
-      "flex h-10 w-10 items-center justify-center rounded-full bg-cream text-espresso shadow-soft transition duration-300 ease-out-expo hover:scale-110 hover:bg-white active:scale-95",
+      "flex h-10 w-10 items-center justify-center rounded-xl bg-paper text-ink shadow-soft transition duration-300 ease-out-expo hover:scale-110 hover:bg-white active:scale-95",
       className
     )}
   >

@@ -11,7 +11,7 @@ export default function ContactPage() {
   const items = [
     { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
     { icon: Phone, label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/[^+\d]/g, "")}` },
-    { icon: MapPin, label: "Café & roastery", value: `${site.address.line1}, ${site.address.line2}`, href: site.address.mapsUrl },
+    { icon: MapPin, label: "Roastery", value: `${site.address.line1}, ${site.address.line2}`, href: site.address.mapsUrl },
   ];
   return (
     <>
@@ -31,13 +31,13 @@ export default function ContactPage() {
                 <li key={label}>
                   <a
                     href={href}
-                    className="group flex items-start gap-4 rounded-card bg-cream-deep/70 p-5 transition hover:bg-espresso hover:text-cream"
+                    className="group flex items-start gap-4 rounded-card bg-paper-deep/70 p-5 transition hover:bg-ink hover:text-paper"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream text-espresso">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-paper text-ink">
                       <Icon size={18} aria-hidden />
                     </span>
                     <span>
-                      <span className="block text-xs uppercase tracking-wider text-muted group-hover:text-cream/70">{label}</span>
+                      <span className="block text-xs uppercase tracking-wider text-muted group-hover:text-paper/70">{label}</span>
                       <span className="mt-1 block font-medium">{value}</span>
                     </span>
                   </a>

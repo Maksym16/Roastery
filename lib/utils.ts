@@ -2,7 +2,7 @@ import { type ClassValue, clsx } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
 // Teach tailwind-merge about our custom font-size tokens so `text-display-lg`
-// isn't mistaken for a text colour and dropped next to `text-espresso`.
+// isn't mistaken for a text colour and dropped next to `text-ink`.
 const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {

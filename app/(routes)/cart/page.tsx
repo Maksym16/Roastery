@@ -6,7 +6,8 @@ import { ShoppingBag } from "lucide-react";
 
 import useCart from "@/hooks/use-cart";
 import { ButtonLink } from "@/components/ui/Button";
-import SplitHeading from "@/components/motion/SplitHeading";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import SectionBar from "@/components/ui/SectionBar";
 import CartItem from "./components/CartItem";
 import Summary from "./components/Summary";
 
@@ -16,21 +17,22 @@ const CartPage = () => {
   const cart = useCart();
 
   return (
-    <section className="pb-24 pt-14 sm:pb-32 sm:pt-20">
-      <div className="container-site">
-        <p className="eyebrow">Your order</p>
-        <SplitHeading as="h1" immediate className="mt-5 font-display text-display-lg" lines={[<>Shopping <em className="italic text-caramel-ink">cart</em></>]} />
+    <>
+      <Breadcrumbs items={[{ label: "Cart" }]} />
+      <SectionBar as="h1" title="Shopping cart" />
+    <section className="pb-24 pt-10 sm:pb-32">
+      <div className="frame px-4 sm:px-6">
 
         {isMounted && (
-          <div className="mt-12 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-12">
+          <div className="lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-12">
             <div className="lg:col-span-7">
               {cart.items.length === 0 ? (
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="flex flex-col items-start gap-6 rounded-panel bg-cream-deep/70 p-8"
+                  className="flex flex-col items-start gap-6 rounded-panel bg-paper-deep/70 p-8"
                 >
-                  <ShoppingBag className="text-caramel-ink" aria-hidden />
+                  <ShoppingBag className="text-accent-ink" aria-hidden />
                   <p className="font-display text-3xl">Your cart is empty.</p>
                   <ButtonLink href="/shop">Browse beans</ButtonLink>
                 </motion.div>
@@ -55,6 +57,7 @@ const CartPage = () => {
         )}
       </div>
     </section>
+    </>
   );
 };
 

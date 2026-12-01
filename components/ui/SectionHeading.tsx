@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 type Props = {
   eyebrow?: string;
-  /** Each entry is one masked line. Wrap words in <em> for the caramel italic accent. */
+  /** Each entry is one masked line. Wrap words in <em> for the light-weight contrast accent. */
   title: React.ReactNode[];
   intro?: React.ReactNode;
   align?: "left" | "center";
@@ -30,7 +30,7 @@ export default function SectionHeading({
     <div className={cn("flex flex-col gap-5", align === "center" && "items-center text-center", className)}>
       {eyebrow && (
         <Reveal immediate={immediate}>
-          <p className={cn("eyebrow", tone === "light" && "text-caramel")}>{eyebrow}</p>
+          <p className={cn("eyebrow", tone === "light" && "text-accent")}>{eyebrow}</p>
         </Reveal>
       )}
       <SplitHeading
@@ -38,8 +38,8 @@ export default function SectionHeading({
         lines={title}
         immediate={immediate}
         className={cn(
-          "font-display text-display-lg font-normal [&_em]:italic [&_em]:text-caramel",
-          tone === "light" ? "text-cream" : "text-espresso [&_em]:text-caramel-ink"
+          "font-display text-display-lg font-bold [&_em]:font-light",
+          tone === "light" ? "text-paper" : "text-ink"
         )}
       />
       {intro && (
@@ -47,7 +47,7 @@ export default function SectionHeading({
           <p
             className={cn(
               "max-w-xl text-base leading-relaxed sm:text-lg",
-              tone === "light" ? "text-cream/75" : "text-muted",
+              tone === "light" ? "text-paper/75" : "text-muted",
               align === "center" && "mx-auto"
             )}
           >

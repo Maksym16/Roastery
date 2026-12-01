@@ -6,21 +6,21 @@ type Variant = "primary" | "outline" | "light" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "group relative isolate inline-flex select-none items-center justify-center gap-2 overflow-hidden rounded-full font-medium " +
-  "transition-[transform,color,border-color] duration-300 ease-out-expo active:scale-[0.97] " +
+  "group relative isolate inline-flex select-none items-center justify-center gap-2 overflow-hidden rounded-xl font-semibold uppercase tracking-[0.1em] " +
+  "border transition-[transform,color,border-color] duration-300 ease-out-expo active:scale-[0.97] " +
   "disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, { root: string; sweep: string }> = {
-  primary: { root: "bg-espresso text-cream hover:text-espresso", sweep: "bg-caramel" },
-  outline: { root: "border border-espresso/80 text-espresso hover:text-cream", sweep: "bg-espresso" },
-  light: { root: "bg-cream text-espresso", sweep: "bg-caramel" },
-  ghost: { root: "text-espresso hover:bg-espresso/5", sweep: "hidden" },
+  primary: { root: "border-ink bg-ink text-paper hover:text-ink", sweep: "bg-paper" },
+  outline: { root: "border-ink text-ink hover:text-paper", sweep: "bg-ink" },
+  light: { root: "border-paper bg-paper text-ink hover:text-paper", sweep: "bg-ink" },
+  ghost: { root: "border-transparent text-ink hover:bg-ink/5", sweep: "hidden" },
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-4 text-sm",
-  md: "h-11 px-6 text-sm",
-  lg: "h-14 px-8 text-base",
+  sm: "h-9 rounded-lg px-4 text-[11px]",
+  md: "h-12 px-6 text-xs",
+  lg: "h-14 px-8 text-[13px]",
 };
 
 export const buttonClasses = (variant: Variant = "primary", size: Size = "md", className?: string) =>

@@ -24,12 +24,57 @@ export const site = {
   },
 };
 
+// Short two-line motto shown in the hero and next to every section title.
+export const motto = ["Roast small", "Respect quality"];
+
+/**
+ * Free stock media. Video: Mixkit Free License (mixkit.co/license). Photos: Unsplash
+ * License (unsplash.com/license). Both allow commercial use without attribution.
+ * Swap for your own footage/photos whenever you have them.
+ */
+export const media = {
+  heroVideo: "https://assets.mixkit.co/videos/88001/88001-720.mp4", // "Coffee roaster in operation"
+  heroPoster: "https://assets.mixkit.co/videos/88001/88001-thumb-720-0.jpg",
+  instagram: [
+    { src: "https://images.unsplash.com/photo-1611854779393-1b2da9d400fe", alt: "Coffee bag next to a grinder and beans" },
+    { src: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e", alt: "Coffee bag on a grey table" },
+    { src: "https://images.unsplash.com/photo-1442512595331-e89e73853f31", alt: "Pour-over brewing at home" },
+    { src: "https://images.unsplash.com/photo-1525480122447-64809d765ec4", alt: "Cupping glasses lined up for tasting" },
+    { src: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf", alt: "Espresso and beans on a wooden board" },
+    { src: "https://images.unsplash.com/photo-1447933601403-0c6688de566e", alt: "Freshly roasted coffee beans" },
+    { src: "https://images.unsplash.com/photo-1580933073521-dc49ac0d4e6a", alt: "Close-up of dark roasted beans" },
+  ],
+  about: {
+    wide: { src: "https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb", alt: "Roaster loading beans into the drum" },
+    roaster: { src: "https://images.unsplash.com/photo-1607681034512-1c9c5fbda608", alt: "Roaster inspecting freshly roasted beans" },
+    greenBeans: { src: "https://images.unsplash.com/photo-1703646619157-eb553d16d402", alt: "Unroasted green coffee beans" },
+  },
+  visit: [
+    { src: "https://images.unsplash.com/photo-1607681034540-2c46cc71896d", alt: "Stirring beans in the cooling tray", label: "Roaster" },
+    { src: "https://images.unsplash.com/photo-1465176728568-7da7e336b1e9", alt: "Stacked sacks of green coffee", label: "Green coffee" },
+    { src: "https://images.unsplash.com/photo-1780660231448-7f0aa4d236e9", alt: "Labelled kraft coffee bags ready to ship", label: "Packing room" },
+  ],
+};
+
 export const nav = [
-  { href: "/menu", label: "Menu" },
   { href: "/shop", label: "Shop" },
   { href: "/about", label: "About" },
   { href: "/visit", label: "Visit" },
   { href: "/contact", label: "Contact" },
+];
+
+/** Footer link columns */
+export const footerNav = [
+  [
+    { href: "/", label: "Home" },
+    { href: "/shop", label: "Catalog" },
+    { href: "/about", label: "About us" },
+  ],
+  [
+    { href: "/visit", label: "Visit" },
+    { href: "/contact", label: "Contacts" },
+    { href: "/cart", label: "Cart" },
+  ],
 ];
 
 // PLACEHOLDER — opening hours
@@ -44,15 +89,6 @@ export const stats = [
   { value: 12, suffix: "", label: "Years roasting" },
   { value: 9, suffix: "", label: "Origins this season" },
   { value: 480, suffix: "k+", label: "Cups poured" },
-];
-
-export const marqueeItems = [
-  "Freshly roasted",
-  "Single origin",
-  "Ethically sourced",
-  "Roasted weekly",
-  "Small batch",
-  "Direct trade",
 ];
 
 export const process = [
@@ -70,76 +106,5 @@ export const process = [
     step: "03",
     title: "Rest & ship",
     body: "Beans rest for 48 hours to de-gas, then ship within a week of roasting, so they reach you at their peak.", // PLACEHOLDER
-  },
-];
-
-/* ---------------------------------------------------------------- */
-/* Café menu — PLACEHOLDER: there is no menu in the CMS yet.         */
-/* Replace items/prices, or move to the CMS later.                   */
-/* ---------------------------------------------------------------- */
-export type MenuItem = { name: string; description: string; price: number; tag?: string };
-export type MenuCategory = { id: string; label: string; items: MenuItem[] };
-
-export const menu: MenuCategory[] = [
-  {
-    id: "espresso",
-    label: "Espresso",
-    items: [
-      { name: "Espresso", description: "Double shot of our house espresso, Espresso Nero.", price: 3.5 },
-      { name: "Cortado", description: "Equal parts espresso and silky steamed milk.", price: 4.25 },
-      { name: "Flat White", description: "Ristretto double, velvety micro-foam.", price: 4.75, tag: "Favourite" },
-      { name: "Cappuccino", description: "Espresso, steamed milk, a generous cap of foam.", price: 4.75 },
-      { name: "Latte", description: "Espresso with steamed milk. Oat, almond or whole.", price: 5.0 },
-      { name: "Mocha", description: "Espresso, single-origin cocoa, steamed milk.", price: 5.5 },
-    ],
-  },
-  {
-    id: "filter",
-    label: "Filter",
-    items: [
-      { name: "Batch Brew", description: "Rotating single origin, brewed fresh every hour.", price: 3.75 },
-      { name: "V60 Pour Over", description: "Hand-brewed to order. Ask what's on the guest grinder.", price: 6.0, tag: "Slow bar" },
-      { name: "AeroPress", description: "Clean, sweet and full-bodied.", price: 5.5 },
-      { name: "Chemex for Two", description: "800ml to share, served with a tasting card.", price: 11.0 },
-    ],
-  },
-  {
-    id: "cold",
-    label: "Cold",
-    items: [
-      { name: "Cold Brew", description: "Steeped 18 hours. Chocolate, low acidity.", price: 5.0 },
-      { name: "Iced Latte", description: "Double espresso over ice and cold milk.", price: 5.25 },
-      { name: "Espresso Tonic", description: "Tonic, citrus peel, a shot of Huila Sunrise.", price: 6.0, tag: "New" },
-      { name: "Nitro Cold Brew", description: "Creamy, cascading, served straight from the tap.", price: 6.25 },
-    ],
-  },
-  {
-    id: "food",
-    label: "Food",
-    items: [
-      { name: "Butter Croissant", description: "Baked each morning by our neighbours at Rise Bakery.", price: 4.0 },
-      { name: "Cardamom Bun", description: "Swedish-style knot, pearl sugar.", price: 4.5, tag: "Favourite" },
-      { name: "Avocado Toast", description: "Sourdough, chilli, lime, toasted seeds.", price: 11.0 },
-      { name: "Granola Bowl", description: "House granola, yoghurt, seasonal fruit.", price: 9.5 },
-    ],
-  },
-];
-
-// PLACEHOLDER — testimonials
-export const testimonials = [
-  {
-    quote: "The Yirgacheffe tastes like jasmine and peaches. I've re-ordered it four times now.",
-    name: "Hannah K.",
-    meta: "Subscriber since 2022",
-  },
-  {
-    quote: "Best flat white in the city, and the team knows my order before I reach the counter.",
-    name: "Marcus D.",
-    meta: "Café regular",
-  },
-  {
-    quote: "Beans arrive a few days after roasting and you can taste it. A completely different cup.",
-    name: "Priya S.",
-    meta: "Home espresso nerd",
   },
 ];

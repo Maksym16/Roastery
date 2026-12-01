@@ -8,7 +8,7 @@ import { site } from "@/lib/content";
 import { tabContent } from "@/lib/motion";
 
 const field =
-  "w-full rounded-card bg-white/70 px-4 py-3.5 text-espresso ring-1 ring-inset ring-line/15 transition placeholder:text-muted/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-caramel-ink";
+  "w-full rounded-card bg-white/70 px-4 py-3.5 text-ink ring-1 ring-inset ring-line/15 transition placeholder:text-muted/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent-ink";
 
 /**
  * TODO(contact): no form backend exists yet. Until one is wired up (e.g. a
@@ -30,8 +30,8 @@ export default function ContactForm() {
   return (
     <AnimatePresence mode="wait" initial={false}>
       {sent ? (
-        <motion.div key="sent" variants={tabContent} initial="hidden" animate="show" exit="exit" role="status" className="rounded-panel bg-sage-soft p-8">
-          <Check className="text-espresso" aria-hidden />
+        <motion.div key="sent" variants={tabContent} initial="hidden" animate="show" exit="exit" role="status" className="rounded-panel bg-tint-soft p-8">
+          <Check className="text-ink" aria-hidden />
           <p className="mt-4 font-display text-3xl">Thanks, your email is ready to send.</p>
           <p className="mt-2 text-muted">If your mail app didn&apos;t open, write to us at {site.email}.</p>
           <Button variant="outline" className="mt-6" onClick={() => setSent(false)}>

@@ -28,7 +28,7 @@ export default function Modal({ open, onClose, children, title, className }: Mod
             initial="hidden"
             animate="show"
             exit="exit"
-            className="fixed inset-0 bg-espresso/40 backdrop-blur-md"
+            className="fixed inset-0 bg-ink/40 backdrop-blur-md"
             aria-hidden
           />
           <div className="fixed inset-0 overflow-y-auto">
@@ -40,7 +40,7 @@ export default function Modal({ open, onClose, children, title, className }: Mod
                 animate="show"
                 exit="exit"
                 className={cn(
-                  "relative w-full max-w-4xl overflow-hidden rounded-panel bg-cream p-5 shadow-lift sm:p-8",
+                  "relative w-full max-w-4xl overflow-hidden rounded-panel bg-paper p-5 shadow-lift sm:p-8",
                   className
                 )}
               >
@@ -49,7 +49,7 @@ export default function Modal({ open, onClose, children, title, className }: Mod
                   type="button"
                   onClick={onClose}
                   aria-label="Close"
-                  className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-cream-deep text-espresso transition duration-300 ease-out-expo hover:rotate-90 hover:bg-espresso hover:text-cream"
+                  className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-xl border border-ink/80 bg-paper text-ink transition duration-300 ease-out-expo hover:rotate-90 hover:bg-ink hover:text-paper"
                 >
                   <X size={18} />
                 </button>
