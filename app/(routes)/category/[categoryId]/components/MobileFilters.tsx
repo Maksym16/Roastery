@@ -1,12 +1,14 @@
-'use client';
+"use client";
 
-import Button from '@/components/ui/Button';
-import IconButton from '@/components/ui/IconButton';
-import { RoastType, Size } from '@/types';
-import { Dialog } from '@headlessui/react';
-import { Plus, X } from 'lucide-react';
-import { useState } from 'react';
-import Filter from './Filter';
+import { Dialog } from "@headlessui/react";
+import { AnimatePresence, motion } from "motion/react";
+import { SlidersHorizontal, X } from "lucide-react";
+import { useState } from "react";
+
+import Button from "@/components/ui/Button";
+import { backdrop, spring } from "@/lib/motion";
+import { RoastType, Size } from "@/types";
+import Filter from "./Filter";
 
 interface MobileFiltersProps {
   sizes: Size[];
@@ -16,40 +18,42 @@ interface MobileFiltersProps {
 const MobileFilters: React.FC<MobileFiltersProps> = ({ sizes, roastTypes }) => {
   const [open, setOpen] = useState(false);
 
-  const onOpen = () => {
-    setOpen(true);
-  };
-  const onClose = () => {
-    setOpen(false);
-  };
-
   return (
     <>
-      <Button onClick={onOpen} className="flex items-center gap-x-2 lg:hidden">
-        Filters
-        <Plus size={20} />
+      <Button variant="outline" onClick={() => setOpen(true)} className="lg:hidden">
+        <SlidersHorizontal size={16} aria-hidden /> Filters
       </Button>
-      <Dialog open={open} as='div' className="relative z-40 lg:hidden" onClose={onClose}>
-        {/* bg */}
-        <div className="fixed inset-0 bg-black bg-opacity-25" />
-        {/* dialog position */}
-        <div className="fixed inset-0 z-40 flex">
-          <Dialog.Panel className="relative ml-auto flex h-full w-full max-w-sm
-           flex-col overflow-y-auto bg-white py-4 pb-6 shadow-xl">
-            {/* close btn */}
-            <div className="flex items-center justify-end px-4">
-              <IconButton className='' icon={<X size={15}/>} onClick={onClose}/>
-            </div>
-            {/* render filters */}
-            <div className="p-4 max-w-4">
-       
-              <Filter valueKey="sizeId" name="Sizes" data={sizes} />
-              <Filter valueKey="roastTypeId" name="Roast Types" data={roastTypes} />
- 
-            </div>
-          </Dialog.Panel>
-        </div>
-      </Dialog>
+      <AnimatePresence>
+        {open && (
+          <Dialog static open={open} as="div" className="relative z-50 lg:hidden" onClose={() => setOpen(false)}>
+            <motion.div variants={backdrop} initial="hidden" animate="show" exit="exit" className="fixed inset-0 bg-espresso/30 backdrop-blur-md" aria-hidden />
+            <Dialog.Panel
+              as={motion.div}
+              initial={{ x: "100%" }}
+              animate={{ x: 0, transition: spring.soft }}
+              exit={{ x: "100%", transition: { duration: 0.25 } }}
+              className="fixed inset-y-3 right-3 flex w-[calc(100%-1.5rem)] max-w-sm flex-col overflow-y-auto rounded-panel bg-cream p-6 shadow-lift"
+            >
+              <div className="mb-8 flex items-center justify-between">
+                <Dialog.Title className="font-display text-3xl">Filters</Dialog.Title>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close filters"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-cream-deep transition hover:bg-espresso hover:text-cream"
+                >
+                  <X size={18} aria-hidden />
+                </button>
+              </div>
+              <Filter valueKey="sizeId" name="Size" data={sizes} />
+              <Filter valueKey="roastTypeId" name="Roast level" data={roastTypes} />
+              <Button className="mt-auto w-full" onClick={() => setOpen(false)}>
+                Show results
+              </Button>
+            </Dialog.Panel>
+          </Dialog>
+        )}
+      </AnimatePresence>
     </>
   );
 };

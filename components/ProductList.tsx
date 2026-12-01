@@ -1,26 +1,26 @@
-import { Product } from '@/types';
-import React from 'react';
-import NoResults from './ui/NoResults';
-import ProductCard from './ui/ProductCard';
+import { Product } from "@/types";
+import NoResults from "@/components/ui/NoResults";
+import ProductCard from "@/components/ui/ProductCard";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { cn } from "@/lib/utils";
 
 interface ProductListProps {
-  title: string;
   items: Product[];
+  className?: string;
 }
 
-const ProductList: React.FC<ProductListProps> = ({title, items}) => {
+export default function ProductList({ items, className }: ProductListProps) {
+  if (items.length === 0) return <NoResults message="Check back soon — new roasts land every week." />;
   return (
-    <div className='space-y-4'>
-      <h3  className='font-bold text-3xl'>{title}</h3>
-      {items.length === 0 && <NoResults />}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {items.map((item) => (
-          <ProductCard key={item.id} product={item} />
-        ))}
-
-      </div>
-    </div>
+    <Stagger
+      as="ul"
+      className={cn("grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 lg:gap-6", className)}
+    >
+      {items.map((item) => (
+        <StaggerItem as="li" key={item.id}>
+          <ProductCard product={item} />
+        </StaggerItem>
+      ))}
+    </Stagger>
   );
 }
-
-export default ProductList;

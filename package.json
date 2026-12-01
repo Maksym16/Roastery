@@ -13,6 +13,7 @@
     "axios": "^1.6.7",
     "clsx": "^2.1.0",
     "lucide-react": "^0.339.0",
+    "motion": "^11.18.2",
     "next": "14.1.0",
     "query-string": "^8.2.0",
     "react": "^18",

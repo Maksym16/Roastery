@@ -1,15 +1,5 @@
-import React from 'react';
+import { cn } from "@/lib/utils";
 
-interface ContainerProps {
-  children: React.ReactNode;
+export default function Container({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <div className={cn("container-site", className)}>{children}</div>;
 }
-
-const Container: React.FC<ContainerProps> = ({children}) => {
-  return (
-    <div className='mx-auto max-w-7xl'>
-      {children}
-    </div>
-  );
-}
-
-export default Container

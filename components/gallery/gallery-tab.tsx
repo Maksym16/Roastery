@@ -1,36 +1,24 @@
-import React from 'react';
-
 import Image from "next/image";
-import { Tab } from '@headlessui/react'
+import { Tab } from "@headlessui/react";
 
-import {Image as ImageType } from '@/types'
-import {cn} from '@/lib/utils'
+import { Image as ImageType } from "@/types";
+import { cn } from "@/lib/utils";
 
-interface GalleryTabProps {
-  image: ImageType
-}
-
-const GalleryTab: React.FC<GalleryTabProps> = ({image}) => {
+export default function GalleryTab({ image }: { image: ImageType }) {
   return (
-    <Tab className="relative flex aspect-square cursor-pointer items-center justify-center rounded-md bg-white">
-      {({selected}) => (
-        <div className="">
-          <span className='absolute h-full w-full aspect-square inset-0 overflow-hidden rounded-md'>
-            <Image 
-              fill
-              src={image.url}
-              alt=""
-              className='object-cover object-center'
-            />
-          </span>
-          <span className={cn(
-            'absolute inset-0 rounded-md ring ring-offset-2',
-            selected ? 'ring-black' : 'ring-transparent'
-          )}/>
-        </div>
+    <Tab className="relative aspect-square overflow-hidden rounded-card bg-espresso">
+      {({ selected }) => (
+        <>
+          <span className="sr-only">View image</span>
+          <Image fill src={image.url} alt="" sizes="120px" className="object-cover" />
+          <span
+            className={cn(
+              "absolute inset-0 rounded-card ring-2 ring-inset transition",
+              selected ? "ring-caramel" : "ring-transparent"
+            )}
+          />
+        </>
       )}
     </Tab>
   );
 }
-
-export default GalleryTab;

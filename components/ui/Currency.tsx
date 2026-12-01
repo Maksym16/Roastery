@@ -1,28 +1,9 @@
-"use client"
+"use client";
 
-import { formatter } from '@/lib/utils';
-import React, { useEffect, useState } from 'react';
+import { formatter } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
-interface CurrencyProps {
-  value: string
+// Formatting is deterministic (fixed locale + currency), so no mount guard is needed.
+export default function Currency({ value, className }: { value: string | number; className?: string }) {
+  return <span className={cn("tabular-nums", className)}>{formatter.format(Number(value))}</span>;
 }
-
-const Currency: React.FC<CurrencyProps> = ({value}) => {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true)
-  }, [])
-
-  if (!isMounted) {
-    return null;
-  }
-  
-  return (
-    <div className='font-semibold'> 
-      {formatter.format(Number(value))}
-    </div>
-  );
-}
-
-export default Currency;
